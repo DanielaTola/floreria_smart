@@ -2,10 +2,8 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, ForeignKey, String, Text
-from sqlalchemy.orm import relationship
-
-
+from sqlalchemy import Column, DateTime, String
+from sqlalchemy.orm import relationship 
 from ..core.database import Base
 
 
@@ -31,3 +29,6 @@ class Customer(Base):
     updated_at = Column(
         DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow
     )
+
+    orders = relationship("Order", back_populates="customer")
+    order_items = relationship("OrderItem", back_populates="customer")

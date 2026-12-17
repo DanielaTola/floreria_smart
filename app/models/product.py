@@ -26,3 +26,5 @@ class Product(Base):
         DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow
     )
     image_url = Column(String(255), nullable=True, index=True)
+
+    order_items = relationship("OrderItem", back_populates="product")
