@@ -5,18 +5,18 @@ from typing import Optional
 from pydantic import BaseModel, field_validator
 
 
-class ClientStatus(str, Enum):
+class CustomerStatus(str, Enum):
     active = "active"
     inactive = "inactive"
 
 
-class ClientPriority(str, Enum):
+class CustomerPriority(str, Enum):
     low = "low"
     medium = "medium"
     high = "high"
 
 
-class ClientCreate(BaseModel):
+class CustomerCreate(BaseModel):
     name: str | None = None
     last_name: str | None = None
     email: str | None = None
@@ -24,8 +24,8 @@ class ClientCreate(BaseModel):
     address: str | None = None
     city: str | None = None
     identification_number: str | None = None
-    status: ClientStatus | None = None
-    priority: ClientPriority | None = None
+    status: CustomerStatus | None = None
+    priority: CustomerPriority | None = None
 
     @field_validator("name")
     @classmethod
@@ -35,7 +35,7 @@ class ClientCreate(BaseModel):
         return v.strip() if v else v
 
 
-class ClientUpdate(BaseModel):
+class CustomerUpdate(BaseModel):
     name: str | None = None
     last_name: str | None = None
     email: str | None = None
@@ -43,8 +43,8 @@ class ClientUpdate(BaseModel):
     address: str | None = None
     city: str | None = None
     identification_number: str | None = None
-    status: ClientStatus | None = None
-    priority: ClientPriority | None = None
+    status: CustomerStatus | None = None
+    priority: CustomerPriority | None = None
 
     @field_validator("name")
     @classmethod
@@ -54,7 +54,7 @@ class ClientUpdate(BaseModel):
         return v.strip() if v else v
 
 
-class ClientResponse(BaseModel):
+class CustomerResponse(BaseModel):
     id: str
     name: str
     last_name: str

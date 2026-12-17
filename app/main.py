@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from .core.database import Base, engine
 
-from .routers.clients import router as client_router
+from .routers.customer import router as client_router
 from .routers.products import router as product_router
 
 app = FastAPI(

@@ -5,11 +5,12 @@ from datetime import datetime
 from sqlalchemy import Column, DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import relationship
 
+
 from ..core.database import Base
 
 
-class Client(Base):
-    __tablename__ = "clients"
+class Customer(Base):
+    __tablename__ = "customers"
 
     id = Column(
         String(36),
