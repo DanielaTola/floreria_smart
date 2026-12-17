@@ -41,11 +41,11 @@ class ClientService:
 
         return ClientResponse.from_orm(client)
 
-    def get_client(self, client_id: str) -> ClientResponse:
+    def get_client(self, identification_number: str) -> ClientResponse:
         try:
             client = (
                 self.db.query(Client)
-                .filter(Client.id == client_id)
+                .filter(Client.identification_number == identification_number)
                 .one()
             )
             return ClientResponse.from_orm(client)

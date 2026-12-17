@@ -17,10 +17,10 @@ def create_client(client_create: ClientCreate, db: Session = Depends(get_db)):
     service = ClientService(db)
     return service.create_client(client_create)
 
-@router.get("/{client_id}", response_model=ClientResponse)
-def get_client(client_id: str, db: Session = Depends(get_db)):
+@router.get("/{ident}", response_model=ClientResponse)
+def get_client(ident: str, db: Session = Depends(get_db)):
     service = ClientService(db)
-    return service.get_client(client_id)
+    return service.get_client(ident)
 
 @router.get("/", response_model=list[ClientResponse])
 def get_all_clients(db: Session = Depends(get_db)):
