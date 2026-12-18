@@ -3,7 +3,6 @@ from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from ..core.database import get_db
-from ..models.customer import Customer
 from ..schemas.customer import CustomerCreate, CustomerUpdate, CustomerResponse
 from ..service.customer_service import CustomerService
 

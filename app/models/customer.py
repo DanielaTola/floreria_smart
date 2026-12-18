@@ -31,4 +31,3 @@ class Customer(Base):
     )
 
     orders = relationship("Order", back_populates="customer")
-    order_items = relationship("OrderItem", back_populates="customer")

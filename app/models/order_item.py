@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, ForeignKey, String, Text
+from sqlalchemy import Column, DateTime, ForeignKey, String, Integer
 from sqlalchemy.orm import relationship
 
 from ..core.database import Base
@@ -18,8 +18,7 @@ class OrderItem(Base):
     )
     order_id = Column(String(36), ForeignKey("orders.id"), nullable=False, index=True)
     product_id = Column(String(36), ForeignKey("products.id"), nullable=False, index=True)
-    customer_id = Column(String(36), ForeignKey("customers.id"), nullable=False, index=True)
-    quantity = Column(String(10), nullable=False, index=True)
+    quantity = Column(Integer, nullable=False, index=True)
     created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
     updated_at = Column(
         DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow
@@ -27,4 +26,3 @@ class OrderItem(Base):
 
     order = relationship("Order", back_populates="order_items")
     product = relationship("Product", back_populates="order_items")
-    customer = relationship("Customer", back_populates="order_items")
