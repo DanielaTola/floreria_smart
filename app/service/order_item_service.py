@@ -1,5 +1,4 @@
 from fastapi import HTTPException
-from sqlalchemy.exc import NoResultFound
 from sqlalchemy.orm import Session
 
 from ..models.order_item import OrderItem
@@ -18,7 +17,6 @@ class OrderItemService:
         order_item = OrderItem(
             order_id=order_item_create.order_id,
             product_id=order_item_create.product_id,
-            customer_id=order_item_create.customer_id,
             quantity=order_item_create.quantity,
             price=order_item_create.price
         )
@@ -45,6 +43,4 @@ class OrderItemService:
             raise HTTPException(status_code=404, detail="Order item not found")
         return OrderItemResponse.from_orm(order_item)
 
-    def get_order_items_by_customer(self, customer_id: str) -> list[OrderItemResponse]: 
-        order_items = self.db.query(OrderItem).filter(OrderItem.customer_id == customer_id).all()
-        return [OrderItemResponse.from_orm(order_item) for order_item in order_items]   
+  

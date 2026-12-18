@@ -7,7 +7,6 @@ from pydantic import BaseModel, field_validator
 class OrderItemCreate(BaseModel):
     order_id: str
     product_id: str
-    customer_id: str
     quantity: int
     price: float
 
@@ -21,11 +20,6 @@ class OrderItemCreate(BaseModel):
     def validate_price(cls, value):
         if not value or value <= 0:
             raise ValueError("Price must be greater than 0")
-        return value
-    @field_validator("customer_id")
-    def validate_customer_id(cls, value):
-        if not value:
-            raise ValueError("Customer ID must be provided")
         return value
 
     @field_validator("order_id")
@@ -47,6 +41,8 @@ class OrderItemCreate(BaseModel):
 
 
 class OrderItemUpdate(BaseModel):
+    order_id: Optional[str]
+    product_id: Optional[str]
     quantity: Optional[int]
     price: Optional[float]
 
@@ -66,13 +62,12 @@ class OrderItemUpdate(BaseModel):
 class OrderItemResponse(BaseModel):
     order_id: str
     product_id: str
-    customer_id: str
     quantity: int
     price: float
     created_at: datetime
     updated_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
     
     

@@ -2,7 +2,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Column, DateTime, ForeignKey, String, Text
+from sqlalchemy import Column, DateTime, ForeignKey, String, Float
 from sqlalchemy.orm import relationship
 
 from ..core.database import Base
@@ -17,7 +17,8 @@ class Order(Base):
         default=lambda: str(uuid.uuid4()),
     )
     customer_id = Column(String(36), ForeignKey("customers.id"), nullable=False, index=True)
-    price = Column(String(20), nullable=False, index=True)
+    price = Column(Float, nullable=False, index=True) 
+    order_date = Column(DateTime, nullable=False, default=datetime.utcnow)
     status = Column(String(50), nullable=False, index=True)
     created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
     updated_at = Column(

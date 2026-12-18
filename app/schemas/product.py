@@ -11,7 +11,7 @@ class ProductStatus(str, Enum):
 class ProductCreate(BaseModel):
     name: str | None = None
     description: str | None = None
-    price: str | None = None
+    price: float | None = None
     status: ProductStatus | None = None
     image_url: str | None = None
 
@@ -25,7 +25,7 @@ class ProductCreate(BaseModel):
 class ProductUpdate(BaseModel):
     name: str | None = None
     description: str | None = None
-    price: str | None = None
+    price: float | None = None
     status: ProductStatus | None = None
     image_url: str | None = None
 
@@ -33,7 +33,7 @@ class ProductResponse(BaseModel):
     id: str
     name: str
     description: str | None
-    price: str
+    price: float
     status: ProductStatus
     image_url: str | None
     created_at: datetime
